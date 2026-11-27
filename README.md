@@ -9,19 +9,104 @@
 ## Table of contents
 <!-- toc -->
 
-- [Products required for GNSS data processing](#products-required-for-gnss-data-processing)
-  * [Products distributed by different institutes](#products-distributed--by-different-institutes)
-- [International GNSS service (IGS) Official Orbit and Clock Products](#international-gnss-service-igs-official-orbit-and-clock-products)
-- [IGS Satellite Clocks](#igs-satellite-clocks)
-- [IGS GLONASS Satellite Ephemerides](#igs-glonass-satellite-ephemerides)
-- [Geocentric Coordinates of IGS Tracking Stations](#geocentric-coordinates-of-igs-tracking-stations)
-- [IGS Earth Rotation Parameters.](#igs-earth-rotation-parameters)
-- [IGS Atmospheric parameters.](#igs-atmospheric-parameters)
-- [GPS/GNSS antennas](#gpsgnss-antennas)
+- [Awesome list of useful GNSS tables ](#awesome-list-of-useful-gnss-tables-)
+  - [Table of contents](#table-of-contents)
+    - [An overview of global-based satelllite systems](#an-overview-of-global-based-satelllite-systems)
+    - [GNSS signal characteristics](#gnss-signal-characteristics)
+      - [GPS](#gps)
+      - [GLONASS](#glonass)
+      - [Galileo](#galileo)
+      - [BDS-3 (BeiDou)](#bds-3-beidou)
+    - [Time Standards Relationship Diagram](#time-standards-relationship-diagram)
+  - [Products required for GNSS data processing](#products-required-for-gnss-data-processing)
+    - [GNSS Data and Product Holdings](#gnss-data-and-product-holdings)
+    - [Products distributed  by different institutes](#products-distributed--by-different-institutes)
+  - [International GNSS service (IGS) Official Orbit and Clock Products](#international-gnss-service-igs-official-orbit-and-clock-products)
+    - [IGS Satellite Clocks](#igs-satellite-clocks)
+    - [IGS GLONASS Satellite Ephemerides](#igs-glonass-satellite-ephemerides)
+    - [Geocentric Coordinates of IGS Tracking Stations](#geocentric-coordinates-of-igs-tracking-stations)
+    - [IGS Earth Rotation Parameters.](#igs-earth-rotation-parameters)
+    - [IGS Atmospheric parameters.](#igs-atmospheric-parameters)
+  - [International GNSS service Formats and Standards](#international-gnss-service-formats-and-standards)
+  - [GPS/GNSS antennas](#gpsgnss-antennas)
+  - [Data sources](#data-sources)
 
 <!-- tocstop -->
 
 In this document I am collecting tables which are useful for GNSS community.
+
+### An overview of global-based satelllite systems
+
+| Attribute                         | GPS                     | GLONASS                      | Galileo                     | BDS-3                         |
+|----------------------------------|--------------------------|------------------------------|-----------------------------|-------------------------------|
+| **Orbital Period (MEO)**         | 11 h 58 min              | 11 h 15 min                  | 14 h 04 min                 | 12 h 37 min                   |
+| **Orbital Height (MEO)**         | 22,200 km                | 19,100 km                    | 23,222 km                   | 21,528 km                     |
+| **Inclination (MEO)**            | 56°                      | 64.8°                        | 56°                         | 55°                           |
+| **Number of Orbital Planes**     | 6                        | 3, Walker (24/3/1)           | 3, Walker (24/3/1)          | 3, Walker (24/3/1)            |
+| **Number of Satellites**         | 24 MEOs + 6 spares       | 24 MEOs + 2 spares           | 24 MEOs + 6 spares          | 24 MEOs + 3 GEOs + 3 IGSOs + spares |
+| **Global Service**               | 1994                     | 2011 (Second)                | 2019                        | 2020                          |
+| **Origin**                       | USA                      | Russia                       | Europe                      | China                         |
+| **Reference Frame**              | WGS-84                   | PZ-90                        | GTRF                        | BDCS                          |
+| **Reference Time**               | GPS time (GPST)          | GLONASS time (GLONASST)      | Galileo system time (GST)   | BeiDou time (BDT)             |
+
+### GNSS signal characteristics
+
+#### GPS
+
+| Band | Center Frequency (MHz) | Signal Type   | Modulation     | Chip Rate (MHz) | Multi-access |
+|------|------------------------|----------------|----------------|------------------|----------------|
+| L1   | 1575.42                | C/A            | BPSK (1)        | 1.023            | CDMA          |
+|      |                        | L1C_data       | BOC (1,1)       | 1.023            |                |
+|      |                        | L1C_pilot      | TMBOC           | 1.023            |                |
+| L2   | 1227.60                | L2CM           | BPSK (1)        | 0.5115           |                |
+|      |                        | L2CL           | —               | —                |                |
+| L5   | 1176.45                | I / Q          | BPSK (10)       | 10.23            |                |
+
+#### GLONASS
+
+| Band | Center Frequency (MHz) | Signal Type | Modulation      | Chip Rate (MHz) | Multi-access |
+|------|------------------------|--------------|------------------|------------------|----------------|
+| G1   | 1602 + k×9/16          | C/A          | BPSK (0.511)     | 0.511            | FDMA          |
+|      |                        | P            | BPSK (5.11)      | 5.11             |                |
+| G2   | 1246 + k×7/16          | C/A          | BPSK (0.511)     | 0.511            |                |
+|      |                        | P            | BPSK (5.11)      | 5.11             |                |
+| G1a  | 1600.995               | L1OCd        | BPSK (1)         | 1.023            | CDMA          |
+|      |                        | L1OCp        | BOC (1,1)        | —                |                |
+| G2a  | 1248.06                | L2OCp        | BOC (1,1)        | 1.023            |                |
+| G3   | 1202.025               | L3OCd/p      | BPSK (10)        | 10.23            |                |
+
+#### Galileo
+
+| Band | Center Frequency (MHz) | Signal Type | Modulation           | Chip Rate (MHz) | Multi-access |
+|------|------------------------|--------------|------------------------|------------------|----------------|
+| E1   | 1575.42                | B (data)     | CBOC (6,1,1/11)        | 1.023            | CDMA          |
+|      |                        | C (pilot)    | —                      | —                |                |
+| E5a  | 1176.45                | I / Q        | BPSK (10)              | 10.23            |                |
+| E5b  | 1207.14                | I / Q        | BPSK (10)              | 10.23            |                |
+| E6   | 1278.75                | B / C        | BPSK (5)               | 5.115            |                |
+
+#### BDS-3 (BeiDou)
+
+| Band | Center Frequency (MHz) | Signal Type    | Modulation         | Chip Rate (MHz) | Multi-access |
+|------|------------------------|------------------|----------------------|------------------|----------------|
+| B1   | 1561.098               | B1I              | BPSK (2)             | 2.046            | CDMA          |
+|      | 1575.42                | B1C_data         | BOC (1,1)            | 1.023            |                |
+|      |                        | B1C_pilot        | QMBOC (6,1,4/33)     | —                |                |
+| B2   | 1176.45                | B2a_data/pilot   | BPSK (10)            | 10.23            |                |
+|      | 1207.14                | B2b_I / Q        | BPSK (10)            | 10.23            |                |
+| B3   | 1268.52                | B3I              | BPSK (10)            | 10.23            |                |
+
+
+### Time Standards Relationship Diagram
+
+```mermaid
+graph TD
+    GLONASST -->|'+ 3h'| UTC
+    UTC -->|'+ Leap Seconds'| TAI
+    TAI -->|'+ 19s'| GPST
+    TAI -->|'+ 19s'| GST
+    TAI -->|'+ 33s'| BDT
+```
 
 ## Products required for GNSS data processing
 
@@ -645,3 +730,4 @@ laser ranging results and discontinuities between consecutive days. The precisio
 
 - [IGS BKG](https://igs.bkg.bund.de/holdings#products)
 - [IGS Formats and standards](https://igs.org/formats-and-standards/)
+- [Towards Millimeter-Level Accuracy in GNSS-Based Space Geodesy: A Review of Error Budget for GNSS Precise Point Positioning](https://link.springer.com/article/10.1007/s10712-023-09785-w/)
